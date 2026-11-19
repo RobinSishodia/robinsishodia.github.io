@@ -4,265 +4,499 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Robin Sishodia — Salesforce Administrator &amp; DevOps</title>
-<meta name="description" content="Robin Sishodia — 11x certified Salesforce Administrator (Salesforce, AWS, GitHub, Copado) building AWS/DevOps skills. Open to Salesforce Admin, CRM Support and Cloud/DevOps Support roles.">
+<meta name="description" content="Robin Sishodia — 11x certified Salesforce Administrator (Salesforce, AWS, GitHub, Copado) with hands-on AWS/DevOps projects. Open to Salesforce Admin, CRM Support and Cloud/DevOps Support roles.">
 <meta property="og:title" content="Robin Sishodia — Salesforce Administrator &amp; DevOps">
-<meta property="og:description" content="11x certified Salesforce Administrator building AWS/DevOps skills. Open to work — immediate joiner.">
+<meta property="og:description" content="11x certified Salesforce Administrator with hands-on AWS/DevOps projects. Open to work — immediate joiner.">
 <meta property="og:url" content="https://robinsishodia.github.io/">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2310141B'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%235EEAD4' text-anchor='middle'%3ERS%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0B0A1A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23A78BFA'/%3E%3Cstop offset='1' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%230B0A1A' text-anchor='middle'%3ERS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #10141B;
-    --surface: #171D27;
-    --surface-2: #1E2632;
-    --border: #2A3342;
-    --text: #E7EAEE;
-    --text-muted: #8993A6;
-    --text-dim: #5B6577;
-    --teal: #5EEAD4;
-    --amber: #F5B841;
-    --blue: #7DB2F5;
-    --font-mono: 'JetBrains Mono', monospace;
-    --font-sans: 'Inter', -apple-system, sans-serif;
+    --bg: #0B0A1A;
+    --surface: rgba(255,255,255,0.045);
+    --surface-2: rgba(255,255,255,0.08);
+    --border: rgba(255,255,255,0.10);
+    --text: #F3F4FA;
+    --muted: #A5A9C4;
+    --dim: #6F7396;
+    --violet: #A78BFA;
+    --pink: #F472B6;
+    --cyan: #22D3EE;
+    --lime: #A3E635;
+    --amber: #FBBF24;
+    --orange: #FB923C;
+    --grad: linear-gradient(120deg, #A78BFA 0%, #F472B6 45%, #FBBF24 100%);
+    --grad-cool: linear-gradient(120deg, #22D3EE 0%, #A78BFA 100%);
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --sans: 'Inter', -apple-system, 'Segoe UI', sans-serif;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    background: var(--bg); color: var(--text); font-family: var(--font-sans);
-    line-height: 1.5; -webkit-font-smoothing: antialiased;
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+
+  /* animated aurora background */
+  .aurora { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  .aurora i { position: absolute; border-radius: 50%; filter: blur(110px); opacity: .38; animation: drift 22s ease-in-out infinite alternate; }
+  .aurora i:nth-child(1) { width: 560px; height: 560px; background: #7C3AED; top: -160px; left: -120px; }
+  .aurora i:nth-child(2) { width: 480px; height: 480px; background: #DB2777; top: 25%; right: -160px; animation-duration: 28s; opacity: .26; }
+  .aurora i:nth-child(3) { width: 520px; height: 520px; background: #0891B2; bottom: -180px; left: 25%; animation-duration: 32s; opacity: .26; }
+  @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(70px,50px) scale(1.15); } }
+  .grid-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .5;
+    background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px); background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%); }
+
+  .wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: rgba(11,10,26,.62); border-bottom: 1px solid var(--border); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-family: var(--mono); font-weight: 700; font-size: 15px; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .logo b { width: 30px; height: 30px; border-radius: 9px; background: var(--grad-cool); color: #0B0A1A; display: grid; place-items: center; font-size: 12px; }
+  .nav-links { display: flex; gap: 6px; font-size: 13.5px; font-weight: 500; }
+  .nav-links a { text-decoration: none; color: var(--muted); padding: 8px 12px; border-radius: 8px; transition: .15s; }
+  .nav-links a:hover { color: var(--text); background: var(--surface-2); }
+  .nav-cta { font-size: 13px; font-weight: 600; text-decoration: none; padding: 9px 16px; border-radius: 999px; background: var(--grad); color: #1a1030; transition: transform .15s, box-shadow .15s; }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(244,114,182,.35); }
+
+  /* hero */
+  .hero { padding: 84px 0 56px; display: grid; grid-template-columns: 1.25fr .75fr; gap: 48px; align-items: center; }
+  .badge { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; padding: 7px 14px; border-radius: 999px; background: rgba(163,230,53,.09); border: 1px solid rgba(163,230,53,.35); color: var(--lime); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 10px var(--lime); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .4; transform: scale(.8); } }
+  .hero h1 { font-size: clamp(34px, 5.6vw, 62px); font-weight: 900; letter-spacing: -0.035em; line-height: 1.04; margin: 22px 0 18px; }
+  .grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; background-size: 200% auto; animation: shine 7s linear infinite; }
+  @keyframes shine { to { background-position: 200% center; } }
+  .typing { font-family: var(--mono); font-size: 15px; color: var(--cyan); min-height: 24px; }
+  .typing::after { content: '▍'; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .lede { margin-top: 16px; color: var(--muted); font-size: 16.5px; max-width: 58ch; }
+  .lede b { color: var(--text); font-weight: 600; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn { font-size: 14px; font-weight: 600; text-decoration: none; padding: 13px 22px; border-radius: 12px; transition: transform .15s, box-shadow .15s, background .15s; display: inline-flex; align-items: center; gap: 8px; }
+  .btn.primary { background: var(--grad); color: #1a1030; }
+  .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(167,139,250,.4); }
+  .btn.ghost { border: 1px solid var(--border); background: var(--surface); }
+  .btn.ghost:hover { background: var(--surface-2); transform: translateY(-2px); }
+
+  .hero-card { position: relative; border-radius: 22px; padding: 26px; background: linear-gradient(160deg, rgba(167,139,250,.16), rgba(34,211,238,.07)); border: 1px solid var(--border); backdrop-filter: blur(8px); }
+  .hero-card::before { content: ''; position: absolute; inset: -1px; border-radius: 22px; padding: 1px; background: var(--grad); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: .55; pointer-events: none; }
+  .hero-card h4 { font-family: var(--mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin-bottom: 16px; }
+  .stat-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .stat .n { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+  .stat:nth-child(1) .n { color: var(--violet); } .stat:nth-child(2) .n { color: var(--pink); }
+  .stat:nth-child(3) .n { color: var(--cyan); } .stat:nth-child(4) .n { color: var(--amber); }
+  .stat .l { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+  /* sections */
+  section { padding: 76px 0 8px; }
+  .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--pink); }
+  h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -0.03em; margin: 10px 0 12px; }
+  .sub { color: var(--muted); max-width: 62ch; margin-bottom: 34px; }
+
+  /* filter */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .f-btn { font-family: var(--mono); font-size: 12.5px; padding: 9px 18px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); cursor: pointer; transition: .15s; }
+  .f-btn:hover { color: var(--text); }
+  .f-btn.active { background: var(--grad); color: #1a1030; border-color: transparent; font-weight: 700; }
+
+  /* featured project */
+  .featured { border-radius: 24px; border: 1px solid var(--border); background: linear-gradient(150deg, rgba(167,139,250,.12), rgba(244,114,182,.06) 50%, rgba(34,211,238,.08)); padding: 30px; margin-bottom: 22px; overflow: hidden; position: relative; }
+  .featured .top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .featured h3 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+  .featured h3 a { text-decoration: none; }
+  .featured h3 a:hover { color: var(--cyan); }
+  .featured p.desc { color: var(--muted); max-width: 70ch; margin-top: 8px; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 22px 0; font-family: var(--mono); font-size: 12px; }
+  .flow span.step { padding: 8px 12px; border-radius: 10px; background: rgba(255,255,255,.07); border: 1px solid var(--border); }
+  .flow span.arr { color: var(--dim); }
+  .flow .s1 { border-color: rgba(251,146,60,.5); color: var(--orange); } .flow .s2 { border-color: rgba(34,211,238,.5); color: var(--cyan); }
+  .flow .s3 { border-color: rgba(167,139,250,.5); color: var(--violet); } .flow .s4 { border-color: rgba(244,114,182,.5); color: var(--pink); } .flow .s5 { border-color: rgba(163,230,53,.5); color: var(--lime); }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 6px; }
+  .shot { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #000; cursor: zoom-in; transition: transform .2s, border-color .2s; }
+  .shot:hover { transform: translateY(-3px); border-color: var(--violet); }
+  .shot img { width: 100%; height: 150px; object-fit: cover; object-position: top left; }
+  .shot figcaption { font-family: var(--mono); font-size: 10.5px; color: var(--muted); padding: 8px 10px; background: rgba(255,255,255,.04); }
+  .proof { margin-top: 20px; display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+  .proof div { font-size: 12.5px; color: var(--muted); padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid var(--border); }
+  .proof b { display: block; color: var(--text); font-size: 13px; margin-bottom: 2px; }
+
+  /* project cards */
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .card { --accent: var(--violet); position: relative; padding: 24px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border); transition: transform .2s, border-color .2s, box-shadow .2s; display: flex; flex-direction: column; overflow: hidden; }
+  .card::before { content: ''; position: absolute; left: 0; top: 0; right: 0; height: 3px; background: var(--accent); opacity: .9; }
+  .card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 18px 44px -18px var(--accent); }
+  .card.hide, .featured.hide { display: none; }
+  .card .head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+  .card h3 { font-size: 17px; font-weight: 700; line-height: 1.3; }
+  .card h3 a { text-decoration: none; }
+  .card h3 a:hover { color: var(--accent); }
+  .card p { color: var(--muted); font-size: 14px; margin-top: 10px; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .tags span { font-family: var(--mono); font-size: 11px; padding: 4px 9px; border-radius: 999px; background: rgba(255,255,255,.06); color: var(--text); border: 1px solid var(--border); }
+  .repo { margin-top: 16px; font-family: var(--mono); font-size: 12.5px; color: var(--accent); text-decoration: none; font-weight: 500; }
+  .repo:hover { text-decoration: underline; }
+  .pill { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; padding: 4px 9px; border-radius: 999px; white-space: nowrap; font-weight: 700; flex-shrink: 0; }
+  .pill.done { background: rgba(163,230,53,.12); color: var(--lime); border: 1px solid rgba(163,230,53,.4); }
+  .pill.wip { background: rgba(251,191,36,.12); color: var(--amber); border: 1px solid rgba(251,191,36,.4); }
+  .pill.live { background: rgba(34,211,238,.12); color: var(--cyan); border: 1px solid rgba(34,211,238,.4); }
+  .pill.tb { background: rgba(167,139,250,.12); color: var(--violet); border: 1px solid rgba(167,139,250,.4); }
+  .c-sf { --accent: #38BDF8; } .c-devops { --accent: var(--violet); } .c-tool { --accent: var(--lime); } .c-plan { --accent: var(--amber); } .c-aws { --accent: var(--orange); } .c-ai { --accent: var(--pink); }
+  .mini-bar { margin-top: 14px; height: 6px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
+  .mini-bar i { display: block; height: 100%; width: 8%; border-radius: 99px; background: linear-gradient(90deg, var(--amber), var(--pink)); }
+  .mini-cap { font-family: var(--mono); font-size: 11px; color: var(--dim); margin-top: 6px; }
+
+  /* trailhead */
+  .th { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .th > div { padding: 22px 16px; text-align: center; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); }
+  .th .v { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; background: var(--grad-cool); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .th > div:nth-child(even) .v { background: var(--grad); -webkit-background-clip: text; background-clip: text; }
+  .th .k { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 6px; text-transform: uppercase; letter-spacing: .08em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .chips span { font-size: 12.5px; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); }
+  .chips span.hot { border-color: rgba(251,191,36,.45); color: var(--amber); background: rgba(251,191,36,.08); }
+
+  /* certs */
+  .cert-groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .cg { --accent: var(--cyan); padding: 22px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--accent); }
+  .cg.wide { grid-column: 1 / -1; }
+  .cg h4 { font-size: 13px; font-family: var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); display: flex; justify-content: space-between; margin-bottom: 14px; }
+  .cg h4 em { font-style: normal; color: var(--dim); }
+  .cg ul { list-style: none; display: grid; gap: 9px; }
+  .cg.wide ul { grid-template-columns: repeat(2, 1fr); }
+  .cg li { font-size: 14px; display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,.04); transition: background .15s, transform .15s; }
+  .cg li:hover { background: rgba(255,255,255,.09); transform: translateX(3px); }
+  .cg li small { font-family: var(--mono); color: var(--dim); font-size: 11px; white-space: nowrap; align-self: center; }
+  .cg.sf { --accent: #38BDF8; } .cg.aws { --accent: var(--orange); } .cg.gh { --accent: var(--violet); } .cg.cp { --accent: var(--lime); }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .sk { padding: 22px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border); }
+  .sk h4 { font-size: 15px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .sk .tags { margin-top: 0; }
+
+  /* writing */
+  .write { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .w { display: block; text-decoration: none; padding: 24px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border); transition: .2s; }
+  .w:hover { transform: translateY(-5px); border-color: var(--pink); background: var(--surface-2); }
+  .w .ic { font-size: 26px; }
+  .w h4 { font-size: 16px; margin: 12px 0 6px; }
+  .w p { font-size: 13.5px; color: var(--muted); }
+  .w span { display: inline-block; margin-top: 14px; font-family: var(--mono); font-size: 12px; color: var(--pink); }
+
+  /* contact */
+  .contact { margin: 70px 0 30px; padding: 54px 32px; text-align: center; border-radius: 28px; border: 1px solid var(--border); background: radial-gradient(ellipse at 50% 0%, rgba(167,139,250,.28), transparent 65%), radial-gradient(ellipse at 90% 100%, rgba(244,114,182,.18), transparent 55%), var(--surface); }
+  .contact h2 { margin-top: 0; }
+  .contact p { color: var(--muted); max-width: 52ch; margin: 0 auto 26px; }
+  .contact .cta-row { justify-content: center; }
+  footer { padding: 24px 0 50px; text-align: center; font-family: var(--mono); font-size: 12px; color: var(--dim); }
+
+  /* lightbox */
+  .lb { position: fixed; inset: 0; z-index: 100; background: rgba(5,4,15,.92); display: none; place-items: center; padding: 24px; cursor: zoom-out; }
+  .lb.open { display: grid; }
+  .lb img { max-height: 88vh; border-radius: 12px; border: 1px solid var(--border); }
+
+  /* reveal */
+  .rv { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+  .rv.in { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 56px; }
+    .skills, .write { grid-template-columns: 1fr; }
+    .th { grid-template-columns: repeat(2, 1fr); } .th > div:first-child { grid-column: 1 / -1; }
   }
-  body::before {
-    content: ''; position: fixed; inset: 0;
-    background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
-    background-size: 64px 64px; opacity: 0.15; pointer-events: none; z-index: 0;
+  @media (max-width: 680px) {
+    .nav-links { display: none; }
+    .cards, .cert-groups, .cg.wide ul { grid-template-columns: 1fr; }
+    .shots, .proof { grid-template-columns: 1fr; }
+    .featured { padding: 22px; }
   }
-  .wrap { position: relative; z-index: 1; max-width: 780px; margin: 0 auto; padding: 0 24px; }
-
-  .topbar { display: flex; justify-content: space-between; align-items: center; padding: 28px 0; border-bottom: 1px solid var(--border); font-family: var(--font-mono); font-size: 12.5px; }
-  .topbar .who { color: var(--text); font-weight: 500; }
-  .topbar .status { color: var(--text-muted); display: flex; align-items: center; gap: 8px; }
-  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 8px var(--teal); animation: pulse 2.4s ease-in-out infinite; }
-  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
-
-  .hero { padding: 60px 0 44px; border-bottom: 1px solid var(--border); }
-  .hero .eyebrow { font-family: var(--font-mono); font-size: 12.5px; color: var(--amber); margin-bottom: 16px; }
-  .hero h1 { font-size: 38px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
-  .hero .role-line { margin-top: 10px; color: var(--text-muted); font-size: 15px; max-width: 60ch; }
-  .hero .role-line b { color: var(--text); font-weight: 600; }
-  .hero p.lede { margin-top: 18px; max-width: 60ch; color: var(--text-muted); font-size: 14.5px; }
-  .hero .links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 28px; font-family: var(--font-mono); font-size: 12.5px; }
-  .hero .links a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--text-dim); padding-bottom: 2px; transition: border-color 0.15s, color 0.15s; }
-  .hero .links a:hover { color: var(--teal); border-color: var(--teal); }
-
-  section.block { padding: 48px 0; border-bottom: 1px solid var(--border); }
-  section.block:last-of-type { border-bottom: none; }
-  .block-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 28px; }
-  .block-head .idx { font-family: var(--font-mono); font-size: 12.5px; color: var(--text-dim); }
-  .block-head h2 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
-
-  .cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
-  .cert-grid.stats { grid-template-columns: repeat(5, 1fr); }
-  .cert-grid:not(.stats) .cert-cell:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .cert-cell { background: var(--surface); padding: 16px 18px; }
-  .cert-cell .name { font-size: 14px; font-weight: 600; color: var(--text); }
-  .cert-cell .meta { font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); margin-top: 6px; }
-
-  .tabs { display: flex; gap: 2px; margin-bottom: 32px; border: 1px solid var(--border); width: fit-content; }
-  .tab-btn { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.03em; padding: 10px 20px; background: var(--surface); color: var(--text-muted); border: none; cursor: pointer; transition: all 0.15s; }
-  .tab-btn.active { background: var(--surface-2); color: var(--teal); }
-  .tab-btn:not(.active):hover { color: var(--text); }
-  .track { display: none; }
-  .track.active { display: block; }
-
-  .skill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
-  .skill-row span { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); background: var(--surface); border: 1px solid var(--border); padding: 5px 10px; }
-
-  .project { border: 1px solid var(--border); background: var(--surface); margin-bottom: 14px; padding: 18px 20px; }
-  .project:last-child { margin-bottom: 0; }
-  .project-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
-  .project-head h3 { font-size: 15.5px; font-weight: 700; }
-  .project-head h3 a { color: var(--text); text-decoration: none; }
-  .project-head h3 a:hover { color: var(--teal); }
-  .pill { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.05em; padding: 3px 7px; border: 1px solid; white-space: nowrap; flex-shrink: 0; }
-  .pill.building { color: var(--amber); border-color: rgba(245,184,65,0.4); background: rgba(245,184,65,0.08); }
-  .pill.live { color: var(--teal); border-color: rgba(94,234,212,0.4); background: rgba(94,234,212,0.08); }
-  .pill.practiced { color: var(--blue); border-color: rgba(125,178,245,0.4); background: rgba(125,178,245,0.08); }
-  .project p.desc { color: var(--text-muted); font-size: 13.5px; margin-top: 8px; max-width: 58ch; }
-  .project .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-  .project .tags span { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-dim); background: var(--surface-2); border: 1px solid var(--border); padding: 2px 7px; }
-  .project .repo-link { display: inline-block; margin-top: 10px; font-family: var(--font-mono); font-size: 11.5px; }
-  .project .repo-link a { color: var(--text-dim); text-decoration: none; border-bottom: 1px solid transparent; }
-  .project .repo-link a:hover { color: var(--teal); border-color: var(--teal); }
-
-  footer { padding: 36px 0 56px; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 12px; color: var(--text-dim); }
-  footer a { color: var(--text-muted); text-decoration: none; }
-  footer a:hover { color: var(--teal); }
-
-  @media (max-width: 640px) {
-    .hero h1 { font-size: 28px; }
-    .cert-grid { grid-template-columns: 1fr; }
-    .cert-grid.stats { grid-template-columns: repeat(2, 1fr); }
-    .cert-grid.stats .cert-cell:first-child { grid-column: 1 / -1; }
-    footer { flex-direction: column; gap: 10px; align-items: flex-start; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .rv { opacity: 1; transform: none; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="aurora"><i></i><i></i><i></i></div>
+<div class="grid-bg"></div>
 
-  <div class="topbar">
-    <div class="who">Robin Sishodia</div>
-    <div class="status"><span class="dot"></span>Open to Work · Immediate Joiner · India</div>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top"><b>RS</b>robin.sishodia</a>
+    <div class="nav-links">
+      <a href="#projects">Projects</a><a href="#certs">Certifications</a><a href="#skills">Skills</a><a href="#writing">Writing</a>
+    </div>
+    <a class="nav-cta" href="mailto:robin.sishodia@gmail.com">Hire me</a>
   </div>
+</nav>
 
-  <div class="hero">
-    <div class="eyebrow">// Salesforce Administrator · DevOps in training</div>
-    <h1>CRM operations, automated. Infrastructure, learned by building.</h1>
-    <p class="role-line"><b>11x certified</b> across Salesforce, AWS, GitHub &amp; Copado — <b>Salesforce Platform Administrator &amp; Platform Administrator II</b> · Platform App Builder · Agentforce Specialist · AWS DevOps Engineer – Professional · Agentblazer Champion &amp; Innovator '26</p>
-    <p class="lede">4+ years across Operations, Banking and Recruitment, now focused on Salesforce administration, configuration and automation — with AWS and DevOps skills built hands-on alongside it. Open to Salesforce Administrator, CRM Support and Cloud/DevOps Support roles.</p>
-    <div class="links">
-      <a href="https://www.linkedin.com/in/robinsishodia/" target="_blank" rel="noopener">linkedin.com/in/robinsishodia</a>
-      <a href="https://github.com/RobinSishodia" target="_blank" rel="noopener">github.com/RobinSishodia</a>
-      <a href="https://www.salesforce.com/trailblazer/robinsishodia" target="_blank" rel="noopener">trailhead profile ↗</a>
-      <a href="mailto:robin.sishodia@gmail.com">robin.sishodia@gmail.com</a>
-    </div>
-  </div>
+<main class="wrap" id="top">
 
-  <section class="block">
-    <div class="block-head"><span class="idx">01</span><h2>Trailhead</h2></div>
-    <div class="cert-grid stats">
-      <div class="cert-cell"><div class="name">Double Star Ranger</div><div class="meta">rank</div></div>
-      <div class="cert-cell"><div class="name">250+</div><div class="meta">badges</div></div>
-      <div class="cert-cell"><div class="name">100K+</div><div class="meta">points</div></div>
-      <div class="cert-cell"><div class="name">19</div><div class="meta">trails</div></div>
-      <div class="cert-cell"><div class="name">7</div><div class="meta">superbadges</div></div>
-    </div>
-    <div class="skill-row" style="margin-top: 16px; margin-bottom: 0;">
-      <span>Agentblazer Champion '26</span><span>Agentblazer Innovator '26</span>
-      <span>Superbadge: Agentforce Service Agents</span><span>Superbadge: Flow Optimization</span>
-      <span>Superbadge: Flow Administration</span><span>Superbadge: Flow Fundamentals</span>
-      <span>Superbadge: Data Stream Fundamentals</span><span>Superbadge: MFA &amp; Single Sign-On Settings</span>
-      <span>Superbadge: Prompt Builder Templates</span>
-    </div>
-  </section>
-
-  <section class="block">
-    <div class="block-head"><span class="idx">02</span><h2>Certifications</h2></div>
-    <div class="cert-grid">
-      <div class="cert-cell"><div class="name">Salesforce Certified Platform Administrator</div><div class="meta">Salesforce · issued Jul 2026</div></div>
-      <div class="cert-cell"><div class="name">Salesforce Certified Platform Administrator II</div><div class="meta">Salesforce · issued Jul 2026</div></div>
-      <div class="cert-cell"><div class="name">Salesforce Certified Platform App Builder</div><div class="meta">Salesforce · issued Jul 2026</div></div>
-      <div class="cert-cell"><div class="name">Salesforce Certified Agentforce Specialist</div><div class="meta">Salesforce · issued Jul 2026</div></div>
-      <div class="cert-cell"><div class="name">Salesforce Certified Platform Foundations</div><div class="meta">Salesforce · issued Jul 2026</div></div>
-      <div class="cert-cell"><div class="name">AWS Certified AI Practitioner</div><div class="meta">Amazon Web Services · issued Aug 2026</div></div>
-      <div class="cert-cell"><div class="name">AWS Certified Cloud Practitioner</div><div class="meta">Amazon Web Services · issued Aug 2026</div></div>
-      <div class="cert-cell"><div class="name">AWS Certified DevOps Engineer – Professional</div><div class="meta">Amazon Web Services · issued Sept 2026</div></div>
-      <div class="cert-cell"><div class="name">GitHub Foundations</div><div class="meta">GitHub · issued Sept 2026</div></div>
-      <div class="cert-cell"><div class="name">GitHub Actions</div><div class="meta">GitHub · issued Sept 2026</div></div>
-      <div class="cert-cell"><div class="name">Copado AI</div><div class="meta">Copado · issued May 2026</div></div>
-    </div>
-  </section>
-
-  <section class="block">
-    <div class="block-head"><span class="idx">03</span><h2>Work</h2></div>
-
-    <div class="tabs">
-      <button class="tab-btn active" data-track="sf">Salesforce</button>
-      <button class="tab-btn" data-track="devops">DevOps</button>
-    </div>
-
-    <div class="track active" id="track-sf">
-      <div class="skill-row">
-        <span>Administration &amp; Configuration</span><span>Users, Profiles, Roles &amp; Permissions</span>
-        <span>Security &amp; Access Management</span><span>Flow &amp; Automation</span>
-        <span>Reports &amp; Dashboards</span><span>Agentforce &amp; Prompt Builder</span><span>Data 360</span>
-        <span>Salesforce DX / CLI</span><span>GitHub Actions</span><span>Copado</span>
-      </div>
-
-      <div class="project">
-        <div class="project-head"><h3><a href="https://github.com/RobinSishodia/salesforce-devops-pipeline" target="_blank" rel="noopener">Salesforce Metadata CI/CD Pipeline</a></h3><span class="pill live">ON GITHUB</span></div>
-        <p class="desc">Source-driven Salesforce development — metadata tracked in Git, with a GitHub Actions workflow that validates changes and runs Apex tests against scratch orgs before merge.</p>
-        <div class="tags"><span>Salesforce DX</span><span>GitHub Actions</span><span>Apex</span><span>Copado</span></div>
-        <div class="repo-link"><a href="https://github.com/RobinSishodia/salesforce-devops-pipeline" target="_blank" rel="noopener">view repo →</a></div>
-      </div>
-
-      <div class="project">
-        <div class="project-head"><h3>Coral Cloud Resort — Salesforce Administration</h3><span class="pill practiced">TRAILHEAD</span></div>
-        <p class="desc">Applied administration concepts — security, access, configuration, automation — to a full business scenario: users, records, data and business processes.</p>
-      </div>
-
-      <div class="project">
-        <div class="project-head"><h3>Agentforce — Employee Agents</h3><span class="pill practiced">TRAILHEAD</span></div>
-        <p class="desc">Built and configured employee-agent scenarios with Agentforce, exploring how AI agents support users and automate business interactions.</p>
-      </div>
-
-      <div class="project">
-        <div class="project-head"><h3>Data 360 &amp; Agentforce</h3><span class="pill practiced">TRAILHEAD</span></div>
-        <p class="desc">Connected Data 360 capabilities with Agentforce to explore trusted, unified data behind AI-driven CRM experiences.</p>
-      </div>
-
-      <div class="project">
-        <div class="project-head"><h3>Salesforce Flow &amp; Business Process Automation</h3><span class="pill practiced">TRAILHEAD</span></div>
-        <p class="desc">Built record-triggered automation, translating business requirements into automated Salesforce processes.</p>
-      </div>
-
-      <div class="project">
-        <div class="project-head"><h3>Salesforce Prompt Builder &amp; AI</h3><span class="pill practiced">TRAILHEAD</span></div>
-        <p class="desc">Created Prompt Builder templates — a sales email template, a Flex template, and an engagement email prompt — combining CRM data, automation and generative AI.</p>
-      </div>
-
-      <div class="project">
-        <div class="project-head"><h3>Salesforce Org &amp; User Administration</h3><span class="pill practiced">TRAILHEAD</span></div>
-        <p class="desc">Configured a Salesforce org for users — profiles, roles, permission sets, and org/playground administration.</p>
+  <header class="hero">
+    <div>
+      <span class="badge"><span class="dot"></span>Open to work · Immediate joiner · India</span>
+      <h1>CRM operations, <span class="grad-text">automated.</span> Cloud, <span class="grad-text">built by hand.</span></h1>
+      <div class="typing" id="typing"></div>
+      <p class="lede"><b>11x certified</b> across Salesforce, AWS, GitHub &amp; Copado. 4+ years in operations, banking and recruitment — now focused on Salesforce administration and automation, with real AWS/DevOps projects built, broken and fixed along the way.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#projects">See my projects →</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/robinsishodia/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/RobinSishodia" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="https://www.salesforce.com/trailblazer/robinsishodia" target="_blank" rel="noopener">Trailblazer</a>
       </div>
     </div>
-
-    <div class="track" id="track-devops">
-      <div class="skill-row">
-        <span>AWS — EC2, EKS, IAM, VPC, S3</span><span>Docker</span><span>Kubernetes</span>
-        <span>Jenkins</span><span>Terraform</span><span>Ansible</span><span>ArgoCD</span><span>Prometheus / Grafana</span><span>GitHub Actions</span><span>Linux &amp; Bash</span>
+    <aside class="hero-card rv">
+      <h4>// at a glance</h4>
+      <div class="stat-list">
+        <div class="stat"><div class="n" data-count="11">0</div><div class="l">professional certifications</div></div>
+        <div class="stat"><div class="n" data-count="250" data-suffix="+">0</div><div class="l">Trailhead badges</div></div>
+        <div class="stat"><div class="n" data-count="7">0</div><div class="l">Trailhead superbadges</div></div>
+        <div class="stat"><div class="n" data-count="4" data-suffix="+">0</div><div class="l">years in operations</div></div>
       </div>
+    </aside>
+  </header>
 
-      <div class="project">
-        <div class="project-head"><h3><a href="https://github.com/RobinSishodia/aws-eks-gitops-argocd" target="_blank" rel="noopener">End-to-End CI/CD &amp; GitOps on AWS EKS</a></h3><span class="pill building">BUILDING</span></div>
-        <p class="desc">Three-tier app deployed via GitOps — Terraform provisions the EKS cluster, Jenkins builds and pushes the image, ArgoCD syncs it into Kubernetes, Prometheus/Grafana monitor it.</p>
-        <div class="tags"><span>AWS EKS</span><span>Terraform</span><span>Jenkins</span><span>ArgoCD</span><span>Prometheus</span></div>
-        <div class="repo-link"><a href="https://github.com/RobinSishodia/aws-eks-gitops-argocd" target="_blank" rel="noopener">view repo →</a></div>
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="eyebrow rv">// 01 — work</div>
+    <h2 class="rv">Projects I've actually built</h2>
+    <p class="sub rv">Every DevOps project below has a public repo with the code, the failures and the fixes. Status labels are honest — finished means verified, in progress means in progress.</p>
+
+    <div class="filters rv">
+      <button class="f-btn active" data-f="all">All</button>
+      <button class="f-btn" data-f="devops">DevOps &amp; Cloud</button>
+      <button class="f-btn" data-f="sf">Salesforce</button>
+    </div>
+
+    <article class="featured rv" data-cat="devops">
+      <div class="top">
+        <span class="pill done">COMPLETED · VERIFIED</span>
+        <span class="pill live">FEATURED</span>
       </div>
+      <h3><a href="https://github.com/RobinSishodia/aws-eks-gitops-argocd" target="_blank" rel="noopener">GitOps on Kubernetes — Jenkins + ArgoCD, local and on AWS EKS</a></h3>
+      <p class="desc">A code push is built into a Docker image by Jenkins, the new tag is committed back to Git, and ArgoCD deploys it automatically — Git is the single source of truth, and manual cluster changes get reverted. Run locally on kind, then provisioned on AWS EKS with Terraform (VPC, EKS, managed node group — 56 resources), verified, and destroyed to avoid cost.</p>
+      <div class="flow">
+        <span class="step s1">git push</span><span class="arr">→</span>
+        <span class="step s2">Jenkins build</span><span class="arr">→</span>
+        <span class="step s3">Docker Hub image</span><span class="arr">→</span>
+        <span class="step s4">tag commit to Git</span><span class="arr">→</span>
+        <span class="step s5">ArgoCD sync → K8s</span>
+      </div>
+      <div class="shots">
+        <figure class="shot"><img src="assets/eks-argocd.jpg" alt="ArgoCD on EKS showing Synced and Healthy" loading="lazy"><figcaption>ArgoCD on EKS · Synced &amp; Healthy</figcaption></figure>
+        <figure class="shot"><img src="assets/jenkins.jpg" alt="Successful Jenkins pipeline build" loading="lazy"><figcaption>Jenkins · successful pipeline run</figcaption></figure>
+        <figure class="shot"><img src="assets/eks-terminal.jpg" alt="EKS nodes and pods in terminal" loading="lazy"><figcaption>EKS nodes + 3 running pods</figcaption></figure>
+      </div>
+      <div class="proof">
+        <div><b>Self-healing proven</b>Deleted pods and manual scaling were reverted automatically.</div>
+        <div><b>Zero-touch deploys</b>Poll SCM + <code>[skip ci]</code> loop guard: push → rollout, no manual step.</div>
+        <div><b>Debugged for real</b>Fixed free-tier instance types, missing EKS add-ons and a stuck node group.</div>
+      </div>
+      <div class="tags"><span>AWS EKS</span><span>Terraform</span><span>Jenkins</span><span>ArgoCD</span><span>Kubernetes</span><span>Docker</span><span>kind</span></div>
+      <a class="repo" style="display:inline-block" href="https://github.com/RobinSishodia/aws-eks-gitops-argocd" target="_blank" rel="noopener">view repo →</a>
+    </article>
 
-      <div class="project">
-        <div class="project-head"><h3><a href="https://github.com/RobinSishodia/jenkins-devsecops-pipeline" target="_blank" rel="noopener">Jenkins DevSecOps CI/CD Pipeline</a></h3><span class="pill building">BUILDING</span></div>
-        <p class="desc">Security built into the pipeline, not bolted on — SonarQube for code quality, Trivy for image scanning, before anything deploys to EC2.</p>
+    <div class="cards">
+
+      <article class="card c-devops rv" data-cat="devops">
+        <div class="head"><h3><a href="https://github.com/RobinSishodia/devops-support-ticket-platform" target="_blank" rel="noopener">DevOps Support-Ticket Platform</a></h3><span class="pill wip">IN PROGRESS</span></div>
+        <p>One support-ticket app evolving across a 12-stage roadmap: Linux on EC2 → Flask → Nginx/systemd → Docker → CI/CD → Terraform/Ansible → Kubernetes → GitOps → observability → DR. Every stage needs observed evidence before it's marked done.</p>
+        <div class="mini-bar"><i></i></div><div class="mini-cap">stage 1 of 12 complete · Ubuntu on EC2 with restricted SSH</div>
+        <div class="tags"><span>AWS EC2</span><span>Ubuntu</span><span>Bash</span><span>Flask</span></div>
+        <a class="repo" href="https://github.com/RobinSishodia/devops-support-ticket-platform" target="_blank" rel="noopener">view repo →</a>
+      </article>
+
+      <article class="card c-tool rv" data-cat="devops">
+        <div class="head"><h3><a href="https://github.com/RobinSishodia/repo-health-report" target="_blank" rel="noopener">repo-health-report</a></h3><span class="pill live">LIVE TOOL</span></div>
+        <p>A dependency-free Python tool that audits a GitHub user's repos via the REST API — flags missing descriptions, licenses, topics, READMEs and stale PRs. Ships with a scheduled GitHub Action that posts the report to the job summary every Monday.</p>
+        <div class="tags"><span>Python</span><span>GitHub REST API</span><span>GitHub Actions</span></div>
+        <a class="repo" href="https://github.com/RobinSishodia/repo-health-report" target="_blank" rel="noopener">view repo →</a>
+      </article>
+
+      <article class="card c-devops rv" data-cat="devops">
+        <div class="head"><h3><a href="https://github.com/RobinSishodia/jenkins-devsecops-pipeline" target="_blank" rel="noopener">Jenkins DevSecOps CI/CD Pipeline</a></h3><span class="pill wip">IN PROGRESS</span></div>
+        <p>Security built into the pipeline, not bolted on — SonarQube for code quality and Trivy for image scanning, before anything deploys to EC2.</p>
         <div class="tags"><span>Jenkins</span><span>Docker</span><span>SonarQube</span><span>Trivy</span></div>
-        <div class="repo-link"><a href="https://github.com/RobinSishodia/jenkins-devsecops-pipeline" target="_blank" rel="noopener">view repo →</a></div>
-      </div>
+        <a class="repo" href="https://github.com/RobinSishodia/jenkins-devsecops-pipeline" target="_blank" rel="noopener">view repo →</a>
+      </article>
 
-      <div class="project">
-        <div class="project-head"><h3><a href="https://github.com/RobinSishodia/terraform-ansible-aws-infra" target="_blank" rel="noopener">AWS Infra Automation — Terraform &amp; Ansible</a></h3><span class="pill building">BUILDING</span></div>
-        <p class="desc">Modular AWS infrastructure as code — Terraform provisions EC2/VPC/IAM, Ansible handles configuration management on top.</p>
+      <article class="card c-devops rv" data-cat="devops">
+        <div class="head"><h3><a href="https://github.com/RobinSishodia/terraform-ansible-aws-infra" target="_blank" rel="noopener">AWS Infra Automation — Terraform &amp; Ansible</a></h3><span class="pill wip">IN PROGRESS</span></div>
+        <p>Modular AWS infrastructure as code — Terraform provisions EC2/VPC/IAM, Ansible handles configuration management on top.</p>
         <div class="tags"><span>Terraform</span><span>Ansible</span><span>AWS</span></div>
-        <div class="repo-link"><a href="https://github.com/RobinSishodia/terraform-ansible-aws-infra" target="_blank" rel="noopener">view repo →</a></div>
+        <a class="repo" href="https://github.com/RobinSishodia/terraform-ansible-aws-infra" target="_blank" rel="noopener">view repo →</a>
+      </article>
+
+      <article class="card c-sf rv" data-cat="sf">
+        <div class="head"><h3><a href="https://github.com/RobinSishodia/salesforce-devops-pipeline" target="_blank" rel="noopener">Salesforce Metadata CI/CD Pipeline</a></h3><span class="pill live">ON GITHUB</span></div>
+        <p>Source-driven Salesforce development — metadata tracked in Git, with a GitHub Actions workflow that validates changes and runs Apex tests against scratch orgs before merge.</p>
+        <div class="tags"><span>Salesforce DX</span><span>GitHub Actions</span><span>Apex</span><span>Copado</span></div>
+        <a class="repo" href="https://github.com/RobinSishodia/salesforce-devops-pipeline" target="_blank" rel="noopener">view repo →</a>
+      </article>
+
+      <article class="card c-ai rv" data-cat="sf">
+        <div class="head"><h3>Agentforce &amp; Prompt Builder</h3><span class="pill tb">TRAILHEAD</span></div>
+        <p>Built employee-agent scenarios with Agentforce, connected Data 360 for trusted unified data, and created Prompt Builder templates (sales email, Flex, engagement email) combining CRM data and generative AI.</p>
+        <div class="tags"><span>Agentforce</span><span>Prompt Builder</span><span>Data 360</span></div>
+      </article>
+
+      <article class="card c-sf rv" data-cat="sf">
+        <div class="head"><h3>Flow &amp; Business Process Automation</h3><span class="pill tb">TRAILHEAD</span></div>
+        <p>Record-triggered automation that turns business requirements into automated Salesforce processes — backed by the Flow Administration, Flow Optimization and Flow Fundamentals superbadges.</p>
+        <div class="tags"><span>Flow Builder</span><span>Record-triggered</span><span>Superbadges</span></div>
+      </article>
+
+      <article class="card c-sf rv" data-cat="sf">
+        <div class="head"><h3>Org, Users &amp; Security Administration</h3><span class="pill tb">TRAILHEAD</span></div>
+        <p>Coral Cloud Resort scenario and org administration — profiles, roles, permission sets, MFA &amp; SSO settings, records and data across a full business process.</p>
+        <div class="tags"><span>Profiles &amp; Roles</span><span>Permission Sets</span><span>MFA / SSO</span><span>Reports</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- TRAILHEAD -->
+  <section id="trailhead">
+    <div class="eyebrow rv">// 02 — trailhead</div>
+    <h2 class="rv">Double Star Ranger</h2>
+    <div class="th rv">
+      <div><div class="v">Double Star</div><div class="k">Ranger rank</div></div>
+      <div><div class="v">250+</div><div class="k">badges</div></div>
+      <div><div class="v">100K+</div><div class="k">points</div></div>
+      <div><div class="v">19</div><div class="k">trails</div></div>
+      <div><div class="v">7</div><div class="k">superbadges</div></div>
+    </div>
+    <div class="chips rv">
+      <span class="hot">★ Agentblazer Champion '26</span><span class="hot">★ Agentblazer Innovator '26</span>
+      <span>Agentforce Service Agents</span><span>Flow Optimization</span><span>Flow Administration</span><span>Flow Fundamentals</span><span>Data Stream Fundamentals</span><span>MFA &amp; Single Sign-On</span><span>Prompt Builder Templates</span>
+    </div>
+  </section>
+
+  <!-- CERTS -->
+  <section id="certs">
+    <div class="eyebrow rv">// 03 — credentials</div>
+    <h2 class="rv">11 certifications, 4 vendors</h2>
+    <p class="sub rv">Earned between May and September 2026 — Salesforce admin depth, AWS cloud breadth, and CI/CD tooling.</p>
+    <div class="cert-groups">
+      <div class="cg sf rv wide">
+        <h4>Salesforce <em>5</em></h4>
+        <ul>
+          <li>Certified Platform Administrator <small>Jul 2026</small></li>
+          <li>Certified Platform Administrator II <small>Jul 2026</small></li>
+          <li>Certified Platform App Builder <small>Jul 2026</small></li>
+          <li>Certified Agentforce Specialist <small>Jul 2026</small></li>
+          <li>Certified Platform Foundations <small>Jul 2026</small></li>
+        </ul>
+      </div>
+      <div class="cg aws rv">
+        <h4>AWS <em>3</em></h4>
+        <ul>
+          <li>DevOps Engineer – Professional <small>Sep 2026</small></li>
+          <li>AI Practitioner <small>Aug 2026</small></li>
+          <li>Cloud Practitioner <small>Aug 2026</small></li>
+        </ul>
+      </div>
+      <div class="cg gh rv">
+        <h4>GitHub <em>2</em></h4>
+        <ul>
+          <li>GitHub Foundations <small>Sep 2026</small></li>
+          <li>GitHub Actions <small>Sep 2026</small></li>
+        </ul>
+      </div>
+      <div class="cg cp rv wide">
+        <h4>Copado <em>1</em></h4>
+        <ul><li>Copado AI <small>May 2026</small></li></ul>
       </div>
     </div>
   </section>
 
-  <footer>
-    <span>© 2026 — built with intent, not a template</span>
-    <a href="mailto:robin.sishodia@gmail.com">get in touch →</a>
-  </footer>
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="eyebrow rv">// 04 — toolbox</div>
+    <h2 class="rv">What I work with</h2>
+    <div class="skills">
+      <div class="sk rv"><h4>☁️ Salesforce</h4><div class="tags">
+        <span>Administration</span><span>Users &amp; Permissions</span><span>Security</span><span>Flow</span><span>Reports &amp; Dashboards</span><span>Agentforce</span><span>Prompt Builder</span><span>Data 360</span><span>Salesforce DX</span><span>Copado</span></div></div>
+      <div class="sk rv"><h4>🛠️ DevOps &amp; Cloud</h4><div class="tags">
+        <span>AWS EC2/EKS/IAM/VPC/S3</span><span>Docker</span><span>Kubernetes</span><span>Terraform</span><span>Ansible</span><span>Jenkins</span><span>ArgoCD</span><span>GitHub Actions</span></div></div>
+      <div class="sk rv"><h4>⚙️ Foundations</h4><div class="tags">
+        <span>Linux</span><span>Bash</span><span>Python</span><span>Git &amp; GitHub</span><span>SonarQube</span><span>Trivy</span><span>Prometheus</span><span>Grafana</span></div></div>
+    </div>
+  </section>
 
-</div>
+  <!-- WRITING -->
+  <section id="writing">
+    <div class="eyebrow rv">// 05 — learning in public</div>
+    <h2 class="rv">I write up what I build</h2>
+    <p class="sub rv">Blog posts and daily streaks documenting the projects, the errors and the fixes.</p>
+    <div class="write">
+      <a class="w rv" href="https://sishodiarobin.hashnode.dev" target="_blank" rel="noopener"><div class="ic">✍️</div><h4>Hashnode blog</h4><p>Project walkthroughs and daily DevOps &amp; Salesforce learning posts.</p><span>sishodiarobin.hashnode.dev →</span></a>
+      <a class="w rv" href="https://dev.to/robinsishodia" target="_blank" rel="noopener"><div class="ic">📝</div><h4>DEV Community</h4><p>Articles on GitOps, Terraform and the problems I hit on the way.</p><span>dev.to/robinsishodia →</span></a>
+      <a class="w rv" href="https://github.com/RobinSishodia/120-days-of-aws" target="_blank" rel="noopener"><div class="ic">🔥</div><h4>#120DaysOfAWS</h4><p>A 120-day daily AWS learning streak, documented in a public repo.</p><span>120-days-of-aws →</span></a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <div class="contact rv" id="contact">
+    <h2>Let's work together</h2>
+    <p>Looking for a Salesforce Administrator, CRM Support or Cloud/DevOps Support role. Available immediately and open to relocating anywhere in India.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="mailto:robin.sishodia@gmail.com">robin.sishodia@gmail.com</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/robinsishodia/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+    </div>
+  </div>
+
+  <footer>© 2026 Robin Sishodia · hand-built, no template</footer>
+</main>
+
+<div class="lb" id="lb"><img alt=""></div>
 
 <script>
-  document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.track').forEach(t => t.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('track-' + btn.dataset.track).classList.add('active');
+  // typing line
+  const roles = ['Salesforce Administrator', 'CRM & Application Support', 'Cloud / DevOps Support Engineer', 'Flow · Agentforce · Terraform · Kubernetes'];
+  const el = document.getElementById('typing'); let r = 0, c = 0, del = false;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function tick() {
+    const t = roles[r];
+    if (reduce) { el.textContent = t; return; }
+    el.textContent = t.slice(0, c);
+    if (!del && c < t.length) c++;
+    else if (!del) { del = true; return setTimeout(tick, 1600); }
+    else if (c > 0) c--;
+    else { del = false; r = (r + 1) % roles.length; }
+    setTimeout(tick, del ? 28 : 65);
+  }
+  tick();
+
+  // filters
+  document.querySelectorAll('.f-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.f-btn').forEach(x => x.classList.remove('active')); b.classList.add('active');
+    const f = b.dataset.f;
+    document.querySelectorAll('[data-cat]').forEach(n => n.classList.toggle('hide', f !== 'all' && n.dataset.cat !== f));
+  }));
+
+  // reveal + counters
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target);
+    e.target.querySelectorAll('[data-count]').forEach(n => {
+      const to = +n.dataset.count, suf = n.dataset.suffix || ''; let v = 0;
+      const step = () => { v += Math.max(1, Math.ceil(to / 40)); if (v >= to) { n.textContent = to + suf; } else { n.textContent = v; requestAnimationFrame(step); } };
+      step();
     });
-  });
+  }), { threshold: .12 });
+  document.querySelectorAll('.rv').forEach(n => io.observe(n));
+
+  // lightbox
+  const lb = document.getElementById('lb'), lbi = lb.querySelector('img');
+  document.querySelectorAll('.shot').forEach(s => s.addEventListener('click', () => { lbi.src = s.querySelector('img').src; lb.classList.add('open'); }));
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+  addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
 </script>
 </body>
 </html>

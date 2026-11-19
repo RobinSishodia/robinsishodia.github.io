@@ -8,8 +8,8 @@ The site covers:
 
 - **Trailhead:** Double Star Ranger, Agentblazer Champion & Innovator '26
 - **Certifications:** 11 across Salesforce, AWS, GitHub and Copado
-- **Work:** Salesforce admin projects and DevOps projects (AWS EKS, Jenkins DevSecOps, Terraform + Ansible)
+- **Work:** GitOps on AWS EKS (Jenkins + ArgoCD + Terraform), DevOps Support-Ticket Platform, repo-health-report, Jenkins DevSecOps, Terraform + Ansible, plus Salesforce CI/CD and Agentforce/Flow work
 
-Built as a single static `index.html` (HTML + CSS, no framework) and hosted on GitHub Pages.
+Built as a single static `index.html` (HTML, CSS and a little vanilla JS, no framework) with screenshots in `assets/`, and hosted on GitHub Pages.
 
 📫 [robin.sishodia@gmail.com](mailto:robin.sishodia@gmail.com) · [LinkedIn](https://www.linkedin.com/in/robinsishodia) · [GitHub](https://github.com/RobinSishodia)
