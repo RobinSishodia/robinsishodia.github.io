@@ -7,7 +7,7 @@ Personal portfolio of **Robin Sishodia**, a Salesforce Administrator building AW
 The site covers:
 
 - **Trailhead:** Double Star Ranger, Agentblazer Champion & Innovator '26
-- **Certifications:** 12 across Salesforce, AWS, GitHub and Copado
+- **Certifications:** 14 across Salesforce, AWS, GitHub and Copado
 - **Work:** GitOps on AWS EKS (Jenkins + ArgoCD + Terraform), DevOps Support-Ticket Platform, repo-health-report, Jenkins DevSecOps, Terraform + Ansible, plus Salesforce CI/CD and Agentforce/Flow work
 
 Built as a single static `index.html` (HTML, CSS and a little vanilla JS, no framework) with screenshots in `assets/`, and hosted on GitHub Pages.
